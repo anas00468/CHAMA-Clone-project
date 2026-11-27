@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chama</title>
+    <link rel="icon" href="images/chamalogoblack_9dfd8279-5636-4ec3-9cf7-f6486b808c08.webp">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&display=swap');
+    </style>
+    <script>
+        window.addEventListener('scroll',
+            function () {
+                var nav =
+                    document.querySelector('.navbar');
+
+                if (window.scrollY > 100) {
+                    nav.classList.add('scrolled-black');
+                }
+                else {
+                    nav.classList.remove('scrolled-black');
+                }
+            });
+        // DOM load hone ke baad code chale
+        document.addEventListener("DOMContentLoaded", () => {
+            const container = document.querySelector(".slider-container");
+            const beforeWrapper = document.querySelector(".img-before-wrapper");
+            const sliderLine = document.querySelector(".slider-line");
+
+            let isDragging = false;
+
+            // Move function (Mouse aur Touch dono ke liye)
+            function moveSlider(e) {
+                if (!isDragging) return;
+
+                // Mouse ya Touch ka X coordinate lo
+                let clientX = e.clientX || (e.touches && e.touches[0].clientX);
+                if (!clientX) return;
+
+                // Container ki position screen par kahan hai
+                let rect = container.getBoundingClientRect();
+                let offsetX = clientX - rect.left;
+
+                // 0% se 100% ke beech me limit rakho (taki slider bahar na jaye)
+                let percent = (offsetX / rect.width) * 100;
+                if (percent < 0) percent = 0;
+                if (percent > 100) percent = 100;
+
+                // Apply styles
+                beforeWrapper.style.width = percent + "%";
+                sliderLine.style.left = percent + "%";
+            }
+
+            // --- MOUSE EVENTS ---
+            container.addEventListener("mousedown", (e) => {
+                isDragging = true;
+                moveSlider(e);
+            });
+
+            window.addEventListener("mouseup", () => {
+                isDragging = false;
+            });
+
+            window.addEventListener("mousemove", (e) => {
+                moveSlider(e);
+            });
+
+            // --- MOBILE TOUCH EVENTS ---
+            container.addEventListener("touchstart", (e) => {
+                isDragging = true;
+                moveSlider(e);
+            });
+
+            window.addEventListener("touchend", () => {
+                isDragging = false;
+            });
+
+            window.addEventListener("touchmove", (e) => {
+                moveSlider(e);
+            });
+        });
+    </script>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <ul>
+            <li class="shop"><a href="#">SHOP</a></li>
+            <li><a href="#">CONTACT</a></li>
+            <li><a href="#">BRAND</a></li>
+            <li><a href="#">FAQ</a></li>
+        </ul>
+        <div class="logo"><a href="#"><img src="images/main logo.avif" alt=""></a></div>
+        <div class="icon">
+            <a href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <a href="#"><i class="fa-regular fa-user"></i></a>
+            <a href="#"><i class="fa-solid fa-bag-shopping"></i></a>
+
+        </div>
+    </div>
+    <div class="content">
+        <div class="main"></div>
+        <div class="build">THE SYSTEM
+            <H1>BUILT ON NO DAYS LOST</H1>
+            <p>CHAMA creates products that perform better, last longer, and earn their <br>place in your daily routine.
+                Every detail is purposeful, every material is <br>chosen for a reason, and every product is designed to
+                solve real problems <br> without unnecessary complexity.</p>
+        </div>
+        <section class="steps">
+
+            <div class="step-card">
+                <span>01</span>
+                <h2>BUILD THE OUTPUT</h2>
+                <p>5g creatine monohydrate. The clinically established dose for strength and power. Hit harder every
+                    session and mean it.</p>
+            </div>
+
+            <div class="step-card">
+                <span>02</span>
+                <h2>DEFEND THE GAINS</h2>
+                <p>1.5g HMB blocks muscle breakdown in the recovery window. What you built yesterday stays with you
+                    tomorrow.</p>
+            </div>
+
+            <div class="step-card">
+                <span>03</span>
+                <h2>NEVER SKIP A DAY</h2>
+                <p>Unflavored or flavored. Always zero junk. Mix it into anything, once a day, every day. No cycling. No
+                    gaps.</p>
+            </div>
+        </section>
+    </div>
+    <div class="ad">
+        <button>BUY THE CHAMA TRIO</button>
+    </div>
+    <div class="build1">
+        <h1>BUILD MUSCLE. KEEP MUSCLE.</h1>
+        <p>Most supplements help you push harder. Chama Creatine + HMB is built <br> to make it count. Creatine drives
+            strength and power so you can lift heavier <br>and perform at your peak, while HMB helps protect your muscle
+            from <br>breakdown so your progress sticks. More output. Less loss. A better <br>system for real progress
+            that shows up again tomorrow.</p>
+        <div class="ja"><button>LEARN MORE ABOUT CHAMA</button></div>
+    </div>
+    <div class="chama">
+        THE RESULT
+        <h1>AWAKEN THE WARRIOR</h1>
+        <p>CHAMA CREATINE + HMB IS BUILT FOT THE PEOPLE CHASING <br>TRANSFORMATION THROUGH DISIPLINE, PERFORMANCE, <br>
+            AND RELENTLESS CONSISTENCY. LET'S GO CHAMA!</p>
+    </div>
+    <div class="slider-container">
+        <!-- Neeche wali image (After / Enhanced) -->
+        <img src="images/ALEX1.webp" alt="After" class="img-after">
+
+        <!-- Upar wali image ka wrapper (Before / Original) -->
+        <div class="img-before-wrapper">
+            <img src="images/ALEX2.webp" alt="Before" class="img-before">
+        </div>
+
+        <!-- Drag karne wala slider handle -->
+        <input type="range" min="0" max="100" value="50" class="slider-input">
+
+        <!-- Beech ki dividing line aur button icon -->
+        <div class="slider-line">
+            <div class="slider-button">↔</div>
+        </div>
+    </div>
+    <div class="qualities">
+        <img src="images/chamapackageicons-49.webp">
+        <h1 class="one">Strength</h1>
+        <p class="p-one">Build strength that lasts. Train harder <br>over time.</p>
+        <img src="images/chamapackageicons-50.webp">
+        <h1 class="two">Recovery</h1>
+        <p class="p-two">Recover faster between workouts. Keep <br>what you’ve built.</p>
+        <img src="images/chamapackageicons-51.webp">
+        <h1 class="three">Performance</h1>
+        <p class="p-three">Push through every session strong. <br>Perform without the drop-off.</p>
+        <img src="images/chamapackageicons-52.webp">
+        <h1 class="four">Focus</h1>
+        <p class="p-four">Stay sharp during training. Lock in and <br>brstay consistent.</p>
+    </div>
+    </div>
+    <video autoplay loop>
+        <source src="5a94219f3dda40d1a1033513a1536b5d.HD-720p-3.0Mbps-86140602.mp4">
+    </video>
+    <div class="build2">
+        <h1>SIMPLE <br>BY DESIGN</h1>
+        <p>CHAMA Creatine + HMB keeps it simple. Whether you prefer flavorless <br> or something more fruity, it mixes
+            easily into whatever you’re already <br>drinking and fits seamlessly into your routine. No cycling. No
+            guesswork. <br>Just consistency.</p>
+        <div class="ja"><button>SHOP NOW</button></div>
+        <div class="img"></div>
+    </div>
+    <div class="bg">
+        <div class="letsgo">
+            <div class="gochama">LET'S GO CHAMA</div>
+            <img src="images/iconscolored-66.webp">
+            <h1 class="one">5G</h1>
+            <p class="p-one">CREATINE MONOHYDRATE</p>
+            <img src="images/iconscolored-66.webp">
+            <h1 class="two">1.5G</h1>
+            <p class="p-two">HMB ( β-Hydroxy β- <br>Methylbutyrate)</p>
+            <img src="images/iconscolored-67.webp">
+            <h1 class="three">NO</h1>
+            <p class="p-three">ARTIFICIAL FLAVORS OR COLORS</p>
+            <img src="images/iconscolored-67.webp">
+            <h1 class="four">ZERO</h1>
+            <p class="p-four">SUGAR, CALORIES OR <br> PRESERVATIVES</p>
+        </div>
+    </div>
+    <div class="combo">
+        <h1>ONE SYSTEM</h1>
+    </div>
+    <div class="img-1"></div>
+    <!-- Creatine Cards -->
+    <section class="creatine-products">
+        <div class="creatine-card">
+            <h3>CHAMA CREATINE + HMB AMAZONIAN PUNCH</h3>
+            <p>$39.00 USD</p>
+        </div>
+
+        <div class="creatine-card">
+            <h3>CHAMA CREATINE + HMB UNFLAVORED</h3>
+            <p>$39.00 USD</p>
+        </div>
+
+        <div class="creatine-card">
+            <h3>CHAMA CREATINE + HMB WILD WATERMELON</h3>
+            <p>$39.00 USD</p>
+        </div>
+    </section>
+    <h1 class="way">A Better Way To Build and Keep <br>Your Strength</h1>
+    <div class="sign"></div>
+    <div class="quicklinks">
+        <h1>Quick Links</h1>
+        <h1 class="ask">Ask</h1>
+        <li class="search">Search</li>
+        <ul>
+            <li>Shop</li>
+            <li>Contact</li>
+            <li>Brand</li>
+            <li>FAQ</li>
+        </ul>
+        <input type="text" placeholder="Email"><button>JOIN NOW</button>
+    </div>
+</body>
+
+</html>
